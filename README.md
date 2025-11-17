@@ -41,3 +41,7 @@ quasar build
 ### Customize the configuration
 
 See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-config-js).
+
+### Utilisation de stores avec PiniaJS
+
+N'hésitez pas à télécharger le dev toolkit VueJS sur votre navigateur (Chrome, FireFox, Chromium) afin de visualiser les données des stores pinia dans l'inspecteur.
