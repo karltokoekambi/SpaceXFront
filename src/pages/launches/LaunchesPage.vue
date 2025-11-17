@@ -22,9 +22,10 @@
         class="launch-card"
         flat
         bordered
+        @click="goToDetails(launch.id)"
       >
         <q-img
-          :src="launch.links.patch.small"
+          :src="launch.links.patch.small || logo"
           spinner-color="white"
           style="height: 140px"
         >
@@ -52,6 +53,7 @@
             color="primary"
             label="Article"
             :href="launch.links.article"
+            @click.stop
             target="_blank"
           />
           <q-btn
@@ -60,6 +62,7 @@
             color="secondary"
             label="Vidéo"
             :href="launch.links.webcast"
+            @click.stop
             target="_blank"
           />
         </q-card-actions>
@@ -71,13 +74,20 @@
 <script setup>
 import { onMounted } from 'vue';
 import { storeToRefs } from 'pinia';
+import { useRouter } from 'vue-router';
 import { useLaunchesStore } from 'src/stores/launches-store';
+import logo from 'src/assets/img/default.png';
 
 const launchesStore = useLaunchesStore();
+const router = useRouter();
 
 const { launches, loading, error } = storeToRefs(launchesStore);
 
 const { fetchLaunches } = launchesStore;
+
+const goToDetails = (id) => {
+  router.push(`/launches/${id}`);
+};
 
 onMounted(() => {
   fetchLaunches();
@@ -91,16 +101,14 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  // Ajout d'une bordure avec la couleur primaire
   border-color: $primary;
-  // Effet de survol
+  cursor: pointer;
   transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .ellipsis-3-lines {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
   overflow: hidden;
   text-overflow: ellipsis;
   min-height: 60px;

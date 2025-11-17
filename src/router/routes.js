@@ -4,13 +4,15 @@ const routes = [
     component: () => import('layouts/MainLayout.vue'),
     children: [
       { path: '', component: () => import('pages/IndexPage.vue') },
+
       {
         path: 'launches',
-        component: () => import('pages/launches/LaunchesPage.vue'),
-      },
-      {
-        path: 'launches/latest',
-        component: () => import('pages/launches/LatestLaunchPage.vue'),
+        component: () => import('layouts/RouteViewLayout.vue'),
+        children: [
+          { path: '', component: () => import('pages/launches/LaunchesPage.vue') },
+          { path: 'upcoming', component: () => import('pages/launches/UpcomingLaunchesPage.vue') },
+          { path: ':id', component: () => import('pages/launches/LaunchDetailPage.vue') },
+        ],
       },
     ],
   },

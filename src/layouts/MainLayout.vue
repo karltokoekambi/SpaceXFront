@@ -44,14 +44,15 @@
             </q-item-section>
           </q-item>
 
-          <q-item clickable to="/launches/latest" class="q-pl-lg">
+          <q-item clickable to="/launches/upcoming" class="q-pl-lg">
             <q-item-section avatar>
-              <q-icon name="new_releases" />
+              <q-icon name="event" />
             </q-item-section>
             <q-item-section>
-              <q-item-label>Dernier lancement</q-item-label>
+              <q-item-label>Lancements à venir</q-item-label>
             </q-item-section>
           </q-item>
+
         </q-expansion-item>
       </q-list>
     </q-drawer>
