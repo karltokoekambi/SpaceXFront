@@ -45,3 +45,8 @@ See [Configuring quasar.config.js](https://v2.quasar.dev/quasar-cli-vite/quasar-
 ### Utilisation de stores avec PiniaJS
 
 N'hésitez pas à télécharger le dev toolkit VueJS sur votre navigateur (Chrome, FireFox, Chromium) afin de visualiser les données des stores pinia dans l'inspecteur.
+
+
+### Utilisation de l'IA
+
+La page Dashboard avait quelques coquilles de style (largeur/hauteur), l'IA a été utilisé afin de régler ce problème simple rapidement, vous y retrouverai les commentaires attestants de son passage.
